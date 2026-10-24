@@ -14,7 +14,7 @@ const VANTAGENS: Vantagem[] = [
     icone: UserCheck,
     titulo: "Profissionais Verificadas",
     texto:
-      "Todas as diaristas passam por rigorosa checagem de antecedentes e avaliações constantes de qualidade.",
+      "Todas as diaristas têm a experiência e as referências conferidas pela Império antes de entrar na equipe.",
     destaque: true,
   },
   {
