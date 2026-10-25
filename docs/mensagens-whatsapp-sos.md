@@ -100,8 +100,13 @@ o telefone, o endereço nem o valor para o grupo.
 • Plano: [6h]
 • Local: [bairro, cidade]
 
-Quem tiver interesse, chame o S.O.S Diaristas no privado, (11) 91159-3485, com o código [IMP-000123]. A primeira diarista verificada que chamar leva a vaga.
+Quem tiver interesse, chame o S.O.S Diaristas no privado, (11) 91159-3485, com o código [IMP-000123]. A primeira diarista que chamar leva a vaga.
 ```
+
+**Só enviar o `/vaga` depois que o cliente confirmou** (garantia de R$ 10,00 paga e
+`/confirmado` enviado no atendimento dos clientes). Campos a preencher: código do
+pedido (aparece 2 vezes), dia e horário, plano e bairro/cidade. Todas as diaristas
+do grupo já foram conferidas, por isso o aviso não fala mais em "verificada".
 
 **/preenchida** (quando a dona escolher a diarista)
 
@@ -110,9 +115,26 @@ Quem tiver interesse, chame o S.O.S Diaristas no privado, (11) 91159-3485, com o
 ```
 
 Como decidir "a primeira": vale o horário da mensagem no privado do S.O.S. Se
-a primeira não for verificada ou desistir, passa para a seguinte. Depois de
+a primeira desistir, passa para a seguinte. Depois de
 escolher, a dona manda `/confirmada` para ela, `/outra` para as demais que
 chamaram e `/preenchida` no grupo. Endereço e valor só no privado.
+
+## Passagem entre os dois números (à mão, sem integração)
+
+Os dois WhatsApps não se falam: a dona copia e cola. **Nunca usar "Encaminhar"** em
+mensagem do cliente (leva nome e telefone para o grupo).
+
+1. **Abrir a vaga** (Business dos clientes → S.O.S): só depois do `/confirmado`.
+   Copiar código, dia e horário, plano e bairro/cidade e colar no `/vaga`, no grupo.
+2. **Fechar com a diarista** (Business → S.O.S, no privado): copiar o endereço
+   completo da conversa do cliente e enviar junto com o `/confirmada`. Depois,
+   `/outra` para as demais e `/preenchida` no grupo.
+3. **Véspera** (S.O.S → Business): levar o nome da diarista para o cliente, no
+   `/diarista` e no `/lembrete`.
+
+Onde guardar os modelos no S.O.S (WhatsApp comum, sem atalhos): na conversa
+"Mensagens salvas" (a dona com ela mesma). O WhatsApp Web aceita um número por
+navegador: Business no celular e S.O.S no computador, ou dois navegadores.
 
 ## Acompanhamento
 Sem etiquetas (só existem no WhatsApp Business): a dona anota as diaristas em uma

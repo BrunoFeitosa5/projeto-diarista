@@ -79,8 +79,6 @@ Temos 3 opções de diária:
 • 6 horas: R$ 199
 • 8 horas: R$ 230
 
-O pagamento é feito por Pix. Para reservar o seu horário, pedimos uma garantia de R$ 10,00, paga antes do serviço e descontada do valor total. Os materiais e produtos de limpeza são fornecidos por você. Cancelamento sem perder a garantia: avise até 8h antes do horário marcado.
-
 Qual combina mais com a sua casa? Se tiver dúvida, me diga o tamanho do imóvel e eu te ajudo a escolher. 😊
 ```
 
@@ -114,7 +112,9 @@ Usamos esses dados só para organizar o seu atendimento. Por segurança, não en
 **/garantia**
 
 ```
-Para garantir o seu horário, pedimos uma garantia de R$ 10,00, paga antes do serviço, por Pix. Ela é descontada do valor total:
+Para agendar a sua limpeza e reservar o horário, cobramos uma garantia de reserva de R$ 10,00, paga antes do serviço, por Pix.
+
+Esse valor não é uma taxa extra: ele é descontado do total da limpeza. O restante você paga por Pix quando a diarista chegar.
 
 🔑 Chave Pix (e-mail): contato.imperiodiarista@gmail.com
 👤 Nome: Debora Manoel
@@ -140,12 +140,17 @@ Se ampliarmos para a sua região, avisamos por aqui.
 Agendamento confirmado! ✅
 
 📅 [dia e data], às [horário]
-🧹 Plano [4h/6h/8h] – R$ [valor]
-✅ Garantia paga: R$ 10,00
-💰 Restante a pagar: R$ [valor menos 10]
+🧹 Plano [4h/6h/8h] – R$ [valor total]
+✅ Garantia de reserva paga: R$ 10,00 (já descontada do total)
+💰 Restante a pagar por Pix quando a diarista chegar: R$ [150 / 189 / 220]
 📍 [bairro]
+📝 Observações: [o que foi combinado, ex.: geladeira, forno, armários]
 
-Lembrando que os materiais e produtos de limpeza são fornecidos por você. Para cancelar ou remarcar sem perder a garantia, avise até 8h antes do horário marcado.
+Lembrando que os materiais e produtos de limpeza são fornecidos por você.
+
+⚠️ Se você quiser a limpeza de algum eletrodoméstico (geladeira, forno, etc.) ou de algo a mais que não foi combinado, avise aqui antes. O que não estiver nas observações pode ser cobrado como excedente, com valor a mais no final da limpeza, combinado com você pelo WhatsApp.
+
+Para cancelar ou remarcar sem perder a garantia, avise até 8h antes do horário marcado.
 
 Na véspera, avisamos o nome da diarista e os detalhes. Qualquer dúvida, é só chamar por aqui! 😊
 ```
@@ -158,7 +163,7 @@ Olá, [nome]! Sua diarista será a [nome da diarista], que chega por volta das [
 Como será:
 • Ao chegar, ela conversa com você sobre as prioridades da limpeza
 • Os materiais e produtos de limpeza ficam por sua conta
-• O restante do pagamento é feito por Pix, conforme combinamos
+• O restante do pagamento (o total menos a garantia de R$ 10,00 que você já pagou) é feito por Pix quando ela chegar
 
 Lembrando que a Império Diarista é uma plataforma que conecta clientes a diaristas independentes. Se precisar de algo durante o dia, fale com a gente por aqui.
 ```
@@ -199,7 +204,10 @@ são automáticas. Etiquetas em Ferramentas para a empresa > Etiquetas.
 
 ## Pendências
 - (feito) Titular da chave Pix: Debora Manoel.
-- (feito) A garantia de R$ 10,00 é descontada do valor total; o `/confirmado`
+- (feito) A garantia de R$ 10,00 é a **garantia de reserva**, paga antes por Pix
+  e descontada do total; o restante é pago por Pix quando a diarista chega
+  (decisão da dona, 25/10/2026). O `/valores` não fala de pagamento (só os
+  preços e a pergunta); a explicação fica no `/garantia`. O `/confirmado`
   mostra o restante a pagar (4h = R$ 150, 6h = R$ 189, 8h = R$ 220).
 - (feito) Cancelamento (regra aplicada e confirmada pela dona em 20/10/2026): avisar
   até 8h antes do horário marcado; no prazo, devolve a garantia ou usa o valor
