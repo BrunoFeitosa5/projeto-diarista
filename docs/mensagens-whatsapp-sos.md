@@ -1,7 +1,8 @@
 # Mensagens do S.O.S Diaristas (WhatsApp comum, pelo WhatsApp Web)
 
-Número das diaristas: (11) 91159-3485. É um **WhatsApp comum, atendido pelo
-WhatsApp Web** (decisão do usuário, 23/10/2026): **não há atalhos com `/`,
+Número das diaristas: (11) 91159-3485. É um **WhatsApp comum, atendido no celular
+da dona (que tem os dois aplicativos) ou pelo WhatsApp Web** (decisão do usuário,
+23/10/2026; celular confirmado em 25/10/2026): **não há atalhos com `/`,
 saudação nem ausência automáticas**. Isso só existe no **WhatsApp Business dos
 clientes** (final 2436, `mensagens-whatsapp.md`). Aqui a dona **copia e cola**
 os textos abaixo, na ordem; os nomes com barra (`/grupo`, `/vaga`...) são só
@@ -133,8 +134,10 @@ mensagem do cliente (leva nome e telefone para o grupo).
    `/diarista` e no `/lembrete`.
 
 Onde guardar os modelos no S.O.S (WhatsApp comum, sem atalhos): na conversa
-"Mensagens salvas" (a dona com ela mesma). O WhatsApp Web aceita um número por
-navegador: Business no celular e S.O.S no computador, ou dois navegadores.
+"Mensagens salvas" (a dona com ela mesma). No celular, a dona tem os dois
+aplicativos (Business e comum): copia numa conversa, troca de aplicativo e cola na
+outra. No computador, o WhatsApp Web aceita um número por navegador (Business no
+celular e S.O.S no computador, ou dois navegadores).
 
 ## Acompanhamento
 Sem etiquetas (só existem no WhatsApp Business): a dona anota as diaristas em uma
