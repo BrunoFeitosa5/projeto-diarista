@@ -7,7 +7,7 @@ export const metadata = { title: "Política de Privacidade | Império Diarista" 
 
 // RASCUNHO: o texto precisa ser revisado pela dona ou por um profissional antes do lançamento.
 // Ao mudar o texto, atualize a data abaixo.
-const ATUALIZADA_EM = "20 de outubro de 2026";
+const ATUALIZADA_EM = "29 de outubro de 2026";
 
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -95,6 +95,7 @@ export default function PrivacidadePage() {
               "Verificar as diaristas (experiência, CPF e referências), para a segurança dos clientes.",
               "Pagar o repasse à diarista pela chave Pix.",
               "Falar com você pelo WhatsApp sobre o seu pedido ou o seu cadastro como diarista.",
+              "Medir se os nossos anúncios no Google levam a pedidos, somente se você aceitar os cookies (veja a seção 6).",
               "Cumprir obrigações legais e nos defender em caso de reclamação ou processo.",
             ]}
           />
@@ -136,6 +137,7 @@ export default function PrivacidadePage() {
           <Lista
             itens={[
               "WhatsApp: o atendimento acontece no aplicativo, que segue a política de privacidade dele. Ao clicar nos botões de WhatsApp do site, você sai do nosso site e vai para o aplicativo.",
+              "Google Ads: mede se os anúncios que fazemos no Google levam a pedidos (veja a seção 6). Nome, telefone e endereço que você digita no formulário não são enviados ao Google.",
               "Vercel: hospeda o site. Os registros técnicos de acesso podem ser processados em servidores fora do Brasil, inclusive nos Estados Unidos, com as proteções exigidas pela LGPD.",
               "Supabase: guarda o banco de dados da área restrita da equipe e faz o login dela. Os dados ficam em servidores em São Paulo.",
             ]}
@@ -145,9 +147,23 @@ export default function PrivacidadePage() {
 
         <Secao titulo="6. Cookies e armazenamento no navegador">
           <p>
-            O site não usa cookies de propaganda nem de rastreamento. O navegador guarda apenas a sua
-            escolha de tema claro ou escuro, e a área restrita da equipe usa cookies necessários para
-            manter o login.
+            O site usa a ferramenta Google Ads para medir se os anúncios que fazemos no Google levam a
+            pedidos. Ela registra, por exemplo, que alguém tocou em um botão do WhatsApp, sem enviar seu
+            nome, telefone nem endereço.
+          </p>
+          <p>
+            <strong>Cookies do Google só com a sua permissão.</strong> Ao abrir o site, aparece um aviso
+            para você aceitar ou recusar. Enquanto você não aceitar, os cookies de publicidade e de
+            medição ficam desligados. Nesse caso, o Google ainda pode receber informações técnicas que
+            não dependem de cookies, como o endereço IP, o tipo de navegador e a página visitada.
+          </p>
+          <p>
+            Você pode mudar de ideia a qualquer momento em &quot;Preferências de cookies&quot;, no
+            rodapé. Se recusar, o site funciona igual.
+          </p>
+          <p>
+            Além disso, o navegador guarda a sua escolha de tema claro ou escuro e a sua resposta a este
+            aviso, e a área restrita da equipe usa cookies necessários para manter o login.
           </p>
         </Secao>
 

@@ -6,6 +6,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { classeCampo, classeRotulo } from "@/components/ui/Campo";
 import { ANTECEDENCIA_DIAS, HORARIOS, LIMITE_DIAS, dataDaquiA, formatarData } from "@/config/agendamento";
 import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
+import { registrarConversao } from "@/lib/google-ads";
 import { mascaraTelefone } from "@/lib/mascaras";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { EVENTO_ESCOLHER_PLANO } from "./BotaoPlano";
@@ -68,8 +69,10 @@ export function FormAgendar() {
       const link = montarLink(resultado.codigo);
       setEnviado({ codigo: resultado.codigo, link });
       // Mesma aba: depois de esperar o servidor, o celular costuma bloquear janela nova.
-      // Se não abrir, o botão da confirmação faz o mesmo com um toque.
-      window.location.assign(link);
+      // Se não abrir, o botão da confirmação faz o mesmo com um toque (esse não registra
+      // conversão de novo: ela conta uma vez por envio do formulário). A conversão sai antes
+      // de trocar de página; o Google não atrasa a abertura do WhatsApp por mais de 1 s.
+      registrarConversao(() => window.location.assign(link));
     });
   }
 

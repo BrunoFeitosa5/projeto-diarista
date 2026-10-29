@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotaoPreferenciasCookies } from "@/components/site/BannerCookies";
 import { LINK_AGENDAR, NAV_LINKS, SITE } from "@/config/site";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
@@ -84,6 +85,7 @@ export function Footer() {
             <Link href="/termos-de-uso" className="underline underline-offset-2 hover:text-rosa-forte">
               Termos de Uso
             </Link>
+            <BotaoPreferenciasCookies />
           </p>
           <p className={rotulo}>{SITE.rodapeServicos}</p>
         </div>

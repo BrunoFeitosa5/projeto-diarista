@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Montserrat, Schibsted_Grotesk } from "next/font/google";
+import { googleAdsAtivo } from "@/lib/google-ads";
 import "./globals.css";
 
 // Mesmas fontes e pesos usados no site original
@@ -33,6 +34,11 @@ export const metadata: Metadata = {
 // A chave "tema" é a mesma de CHAVE_TEMA (src/components/site/BotaoTema.tsx).
 const scriptTema = `try{if(localStorage.getItem("tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}`;
 
+// Consent Mode v2: tudo negado por padrão. Quem já aceitou antes volta com o consentimento
+// liberado desde o início. A chave é a mesma de CHAVE_CONSENTIMENTO (src/lib/google-ads.ts).
+// Só entra na página quando existe NEXT_PUBLIC_GOOGLE_ADS_ID.
+const scriptConsentimento = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});try{if(localStorage.getItem("consentimento-cookies")==="aceito")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"})}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -43,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+        {googleAdsAtivo && <script dangerouslySetInnerHTML={{ __html: scriptConsentimento }} />}
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
