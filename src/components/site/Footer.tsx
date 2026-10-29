@@ -45,6 +45,7 @@ export function Footer() {
                 {/* Acréscimo ao original: o telefone abre o WhatsApp da dona */}
                 <a
                   href={linkWhatsApp("Olá! Vim pelo site da Império Diarista.")}
+                  data-conversao="whatsapp"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Falar no WhatsApp: ${SITE.telefoneExibicao}`}

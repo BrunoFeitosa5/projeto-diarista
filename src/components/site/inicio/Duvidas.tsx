@@ -115,6 +115,7 @@ export function Duvidas() {
           <p>Não encontrou o que procurava?</p>
           <a
             href={linkWhatsApp("Olá! Tenho uma dúvida sobre os serviços.")}
+            data-conversao="whatsapp"
             target="_blank"
             rel="noopener noreferrer"
             className={`${botaoClasses("verde")} mt-4`}

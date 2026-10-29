@@ -257,6 +257,26 @@ Diaristas** no privado com o código do pedido.
   Referrer-Policy, Permissions-Policy). Não há CSP completa: cuidado ao
   adicionar uma (o ViaCEP e o Supabase precisariam estar liberados).
 
+## Google Ads e cookies (etapa H, 29/10/2026)
+- Tudo fica **desligado** enquanto `NEXT_PUBLIC_GOOGLE_ADS_ID` (formato `AW-...`)
+  estiver vazio: sem script, sem banner. `NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_LABEL` é o
+  rótulo da conversão. As duas entram no build: mudar na Vercel exige **Redeploy**.
+- **Consent Mode v2 negado por padrão** (decisão do usuário): o script inline de
+  `src/app/layout.tsx` define o `gtag` e nega as 4 chaves antes de tudo. O `gtag.js`
+  (`GoogleTag`, só nas páginas públicas) carrega sempre; sem aceite, o Google recebe só
+  sinais sem cookie. `BannerCookies` (Aceitar/Recusar com o mesmo destaque) grava a
+  escolha em `localStorage` (`consentimento-cookies`); o rodapé tem "Preferências de
+  cookies". Painéis e `/entrar` não carregam o Google.
+- Código em `src/lib/google-ads.ts` (`registrarConversao`, `gravarConsentimento`).
+  `registrarConversao(depois)` espera o Google por no máximo 1 s antes de `depois()`.
+- **O que conta como conversão** (um rótulo só): o envio do `FormAgendar` (evento
+  principal, uma vez por envio) e os cliques em links com `data-conversao="whatsapp"`
+  (telefone do rodapé, "Falar com a equipe" do FAQ e "Fale Conosco" de Serviços),
+  tratados por `RastrearWhatsApp`. Ficam fora: Trabalhe Conosco, termos, privacidade e
+  painéis. **Link novo só conta se levar o atributo.** Nada pessoal vai ao Google.
+- A Política de Privacidade (seções 3, 5 e 6) já cita o Google Ads. Ao mudar o
+  rastreamento, revisar o texto e `ATUALIZADA_EM`.
+
 ## Acréscimos visuais (02/10/2026)
 - **Modo escuro:** botão de lua/sol (`src/components/site/BotaoTema.tsx`) no
   menu. Padrão é o claro (igual ao original); a escolha fica no
