@@ -39,6 +39,12 @@ const scriptTema = `try{if(localStorage.getItem("tema")==="escuro")document.docu
 // Só entra na página quando existe NEXT_PUBLIC_GOOGLE_ADS_ID.
 const scriptConsentimento = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",wait_for_update:500});try{if(localStorage.getItem("consentimento-cookies")==="aceito")gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"})}catch(e){}`;
 
+// Google Tag Manager. O ID pode ser trocado pela variável NEXT_PUBLIC_GTM_ID na Vercel.
+const GTM_ID = (process.env.NEXT_PUBLIC_GTM_ID ?? "GTM-P7SG3H9G").trim();
+
+// Snippet oficial do GTM. Entra depois do Consent Mode para respeitar a escolha de cookies.
+const scriptGtm = `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -50,8 +56,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: scriptTema }} />
         {googleAdsAtivo && <script dangerouslySetInnerHTML={{ __html: scriptConsentimento }} />}
+        {GTM_ID && <script dangerouslySetInnerHTML={{ __html: scriptGtm }} />}
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {/* Google Tag Manager (noscript): para quem navega sem JavaScript */}
+        {GTM_ID && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
+        {children}
+      </body>
     </html>
   );
 }
