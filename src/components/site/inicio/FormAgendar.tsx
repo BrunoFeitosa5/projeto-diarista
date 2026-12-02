@@ -17,7 +17,8 @@ const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)
 // "Agende em minutos": o cliente preenche, cai na página /obrigado e de lá abre o WhatsApp
 // com os dados escritos.
 // No clique o servidor gera o número do pedido (IMP-000123), que vai no começo da
-// mensagem. Nome e telefone não são gravados; a conversa continua só pelo WhatsApp.
+// mensagem e um e-mail com todos os dados vai para a Império (src/lib/email-lead.ts).
+// Nome e telefone não são gravados no banco; a conversa continua pelo WhatsApp.
 // Endereço completo, CPF e Pix ficam de fora: a dona pede no atendimento.
 export function FormAgendar() {
   const [nome, setNome] = useState("");
@@ -60,10 +61,8 @@ export function FormAgendar() {
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setErro("");
+    // Nome e telefone vão ao servidor só para o e-mail do lead: não são gravados no banco
     const dados = new FormData(e.currentTarget);
-    // Nome e telefone ficam só no WhatsApp: nem chegam ao servidor
-    dados.delete("nome");
-    dados.delete("telefone");
     iniciar(async () => {
       const resultado = await solicitarCodigo(dados);
       if ("erro" in resultado) return setErro(resultado.erro);
