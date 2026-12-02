@@ -2,8 +2,10 @@
 
 import { createHash } from "node:crypto";
 import { headers } from "next/headers";
-import { ANTECEDENCIA_DIAS, dataDaquiA, HORARIOS, LIMITE_DIAS } from "@/config/agendamento";
-import { PLANO_IDS, type PlanoId } from "@/config/planos";
+import { after } from "next/server";
+import { ANTECEDENCIA_DIAS, dataDaquiA, formatarData, HORARIOS, LIMITE_DIAS } from "@/config/agendamento";
+import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
+import { enviarEmailLead } from "@/lib/email-lead";
 import { criarClienteServico } from "@/lib/supabase/servico";
 
 const texto = (formData: FormData, campo: string) => String(formData.get(campo) ?? "").trim();
@@ -15,8 +17,9 @@ const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)
 export type ResultadoSolicitacao = { codigo: string | null } | { erro: string };
 
 // Gera o número do pedido (IMP-000123) no clique de "Contratar serviço".
-// Não cria conta nem grava telefone, nome ou endereço: só um registro simples
-// (plano, data, horário, bairro e cidade) para histórico.
+// Não cria conta nem grava telefone, nome ou endereço no banco: só um registro simples
+// (plano, data, horário, bairro e cidade) para histórico. Nome, telefone e observações
+// vão apenas no e-mail do lead (src/lib/email-lead.ts), enviado depois da resposta.
 export async function solicitarCodigo(formData: FormData): Promise<ResultadoSolicitacao> {
   // Campo-isca: invisível para gente; robôs costumam preencher
   if (texto(formData, "site")) return { erro: "Não foi possível continuar." };
@@ -26,6 +29,9 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   const horario = texto(formData, "horario");
   const bairroCidade = texto(formData, "bairro");
   const tipo = texto(formData, "tipo");
+  const nome = texto(formData, "nome").slice(0, 80);
+  const telefone = texto(formData, "telefone").slice(0, 20);
+  const observacoes = texto(formData, "observacoes").slice(0, 300);
 
   if (plano && !PLANO_IDS.includes(plano as PlanoId)) return { erro: "Escolha um dos planos da lista." };
   if (data && (!/^\d{4}-\d{2}-\d{2}$/.test(data) || data < dataDaquiA(ANTECEDENCIA_DIAS) || data > dataDaquiA(LIMITE_DIAS))) {
@@ -34,6 +40,8 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   if (horario && !(HORARIOS as readonly string[]).includes(horario)) return { erro: "Escolha um dos horários da lista." };
   if (tipo && !TIPOS.includes(tipo)) return { erro: "Escolha um dos tipos de limpeza da lista." };
   if (bairroCidade.length < 3 || bairroCidade.length > 120) return { erro: "Informe o bairro e a cidade." };
+  if (nome.length < 2) return { erro: "Informe o seu nome." };
+  if (!/^\(\d{2}\) \d{4,5}-\d{4}$/.test(telefone)) return { erro: "Informe o telefone no formato (11) 91234-5678." };
 
   // IP só vira um hash com segredo do servidor: serve para limitar abuso, não identifica ninguém
   const cabecalhos = await headers();
@@ -51,11 +59,25 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
     p_ip_hash: ipHash,
   });
 
-  if (error || typeof codigo !== "string") {
-    // 53400 = limite por hora do banco
-    if (error?.code === "53400") return { erro: "Muitas solicitações em pouco tempo. Tente de novo mais tarde ou chame a gente no WhatsApp." };
-    console.error("solicitar_codigo falhou:", error?.message);
-    return { codigo: null };
-  }
-  return { codigo };
+  // 53400 = limite por hora do banco (aí nem o e-mail sai)
+  if (error?.code === "53400") return { erro: "Muitas solicitações em pouco tempo. Tente de novo mais tarde ou chame a gente no WhatsApp." };
+  const codigoFinal = !error && typeof codigo === "string" ? codigo : null;
+  if (!codigoFinal) console.error("solicitar_codigo falhou:", error?.message);
+
+  // E-mail do lead depois da resposta: a pessoa vai para /obrigado sem esperar o envio
+  after(() =>
+    enviarEmailLead({
+      codigo: codigoFinal,
+      nome,
+      telefone,
+      plano: plano ? `${PLANOS[plano as PlanoId].horas}h (${formatarReais(PLANOS[plano as PlanoId].precoCliente)})` : "",
+      data: data ? formatarData(data) : "",
+      horario,
+      bairroCidade,
+      tipo,
+      observacoes,
+    }),
+  );
+
+  return { codigo: codigoFinal };
 }
