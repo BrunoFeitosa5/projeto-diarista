@@ -2,18 +2,20 @@
 
 import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { solicitarCodigo } from "@/actions/solicitacoes";
-import { Button, ButtonLink } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { classeCampo, classeRotulo } from "@/components/ui/Campo";
 import { ANTECEDENCIA_DIAS, HORARIOS, LIMITE_DIAS, dataDaquiA, formatarData } from "@/config/agendamento";
 import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
 import { registrarConversao } from "@/lib/google-ads";
 import { mascaraTelefone } from "@/lib/mascaras";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { CHAVE_PEDIDO, type PedidoSalvo } from "@/components/site/Obrigado";
 import { EVENTO_ESCOLHER_PLANO } from "./BotaoPlano";
 
 const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)", "Passadoria"] as const;
 
-// "Agende em minutos": o cliente preenche e abre o WhatsApp com os dados escritos.
+// "Agende em minutos": o cliente preenche, cai na página /obrigado e de lá abre o WhatsApp
+// com os dados escritos.
 // No clique o servidor gera o número do pedido (IMP-000123), que vai no começo da
 // mensagem. Nome e telefone não são gravados; a conversa continua só pelo WhatsApp.
 // Endereço completo, CPF e Pix ficam de fora: a dona pede no atendimento.
@@ -27,7 +29,6 @@ export function FormAgendar() {
   const [tipo, setTipo] = useState("");
   const [observacoes, setObservacoes] = useState("");
   const [erro, setErro] = useState("");
-  const [enviado, setEnviado] = useState<{ codigo: string | null; link: string } | null>(null);
   const [enviando, iniciar] = useTransition();
 
   // Os cards de preço ("Agendar agora") avisam qual plano a pessoa escolheu
@@ -66,33 +67,17 @@ export function FormAgendar() {
     iniciar(async () => {
       const resultado = await solicitarCodigo(dados);
       if ("erro" in resultado) return setErro(resultado.erro);
-      const link = montarLink(resultado.codigo);
-      setEnviado({ codigo: resultado.codigo, link });
-      // Mesma aba: depois de esperar o servidor, o celular costuma bloquear janela nova.
-      // Se não abrir, o botão da confirmação faz o mesmo com um toque (esse não registra
-      // conversão de novo: ela conta uma vez por envio do formulário). A conversão sai antes
-      // de trocar de página; o Google não atrasa a abertura do WhatsApp por mais de 1 s.
-      registrarConversao(() => window.location.assign(link));
+      const pedido: PedidoSalvo = { codigo: resultado.codigo, link: montarLink(resultado.codigo) };
+      // O pedido vai para /obrigado pela memória da aba (nome e telefone não entram no endereço).
+      // Se o navegador não deixar guardar, a página de obrigado mostra um botão de WhatsApp comum.
+      try {
+        sessionStorage.setItem(CHAVE_PEDIDO, JSON.stringify(pedido));
+      } catch {}
+      // Carregamento completo (e não troca de rota): o GTM registra a visita a /obrigado.
+      // A conversão sai antes; o Google não atrasa a troca de página por mais de 1 s.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+      registrarConversao(() => window.location.assign("/obrigado"));
     });
-  }
-
-  if (enviado) {
-    return (
-      <div className="flex flex-col gap-4" role="status">
-        <h3 className="text-h3">{enviado.codigo ? `Pedido ${enviado.codigo}` : "Solicitação pronta"}</h3>
-        <p>
-          {enviado.codigo
-            ? "Toque em Enviar no WhatsApp para a Império receber o seu pedido com este número."
-            : "Toque no botão abaixo e envie a mensagem no WhatsApp: a Império confirma o seu pedido por lá."}
-        </p>
-        <ButtonLink href={enviado.link} variante="verde" className="self-start">
-          Abrir o WhatsApp
-        </ButtonLink>
-        <button type="button" onClick={() => setEnviado(null)} className="self-start text-pequeno underline">
-          Corrigir os dados
-        </button>
-      </div>
-    );
   }
 
   return (
