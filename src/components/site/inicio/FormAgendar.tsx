@@ -19,7 +19,7 @@ const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)
 // No clique o servidor gera o número do pedido (IMP-000123), que vai no começo da
 // mensagem e um e-mail com todos os dados vai para a Império (src/lib/email-lead.ts).
 // Nome e telefone não são gravados no banco; a conversa continua pelo WhatsApp.
-// Número e complemento, CPF e Pix ficam de fora: a dona pede no atendimento.
+// CPF e Pix ficam de fora: a dona pede no atendimento.
 export function FormAgendar() {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -29,6 +29,8 @@ export function FormAgendar() {
   const [bairro, setBairro] = useState("");
   const [cep, setCep] = useState("");
   const [rua, setRua] = useState("");
+  const [numero, setNumero] = useState("");
+  const [complemento, setComplemento] = useState("");
   const [buscaCep, setBuscaCep] = useState<"parado" | "buscando" | "nao-achou">("parado");
   const [tipo, setTipo] = useState("");
   const [observacoes, setObservacoes] = useState("");
@@ -79,6 +81,8 @@ export function FormAgendar() {
       data && `Data: ${formatarData(data)}`,
       horario && `Horário: ${horario}`,
       `Rua: ${rua.trim()}`,
+      `Número: ${numero.trim()}`,
+      complemento.trim() && `Complemento: ${complemento.trim()}`,
       `Bairro/cidade: ${bairro.trim()}`,
       `CEP: ${cep}`,
       tipo && `Tipo: ${tipo}`,
@@ -254,6 +258,38 @@ export function FormAgendar() {
           onChange={(e) => setRua(e.target.value)}
           className={classeCampo}
         />
+      </div>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label htmlFor="agendar-numero" className={classeRotulo}>
+            Número*
+          </label>
+          <input
+            id="agendar-numero"
+            name="numero"
+            required
+            maxLength={10}
+            placeholder="Ex.: 120 ou s/n"
+            value={numero}
+            onChange={(e) => setNumero(e.target.value)}
+            className={classeCampo}
+          />
+        </div>
+        <div>
+          <label htmlFor="agendar-complemento" className={classeRotulo}>
+            Complemento
+          </label>
+          <input
+            id="agendar-complemento"
+            name="complemento"
+            autoComplete="address-line2"
+            maxLength={60}
+            placeholder="Apto, bloco, casa…"
+            value={complemento}
+            onChange={(e) => setComplemento(e.target.value)}
+            className={classeCampo}
+          />
+        </div>
       </div>
       <div>
         <label htmlFor="agendar-tipo" className={classeRotulo}>
