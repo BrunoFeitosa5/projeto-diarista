@@ -19,7 +19,7 @@ const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)
 // No clique o servidor gera o número do pedido (IMP-000123), que vai no começo da
 // mensagem e um e-mail com todos os dados vai para a Império (src/lib/email-lead.ts).
 // Nome e telefone não são gravados no banco; a conversa continua pelo WhatsApp.
-// Endereço completo, CPF e Pix ficam de fora: a dona pede no atendimento.
+// Número e complemento, CPF e Pix ficam de fora: a dona pede no atendimento.
 export function FormAgendar() {
   const [nome, setNome] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -28,6 +28,7 @@ export function FormAgendar() {
   const [horario, setHorario] = useState("");
   const [bairro, setBairro] = useState("");
   const [cep, setCep] = useState("");
+  const [rua, setRua] = useState("");
   const [buscaCep, setBuscaCep] = useState<"parado" | "buscando" | "nao-achou">("parado");
   const [tipo, setTipo] = useState("");
   const [observacoes, setObservacoes] = useState("");
@@ -44,8 +45,8 @@ export function FormAgendar() {
     return () => window.removeEventListener(EVENTO_ESCOLHER_PLANO, escolher);
   }, []);
 
-  // Ao completar os 8 números, o ViaCEP (gratuito) preenche bairro e cidade.
-  // A pessoa ainda pode corrigir o campo. O CEP vai na mensagem do WhatsApp e no e-mail.
+  // Ao completar os 8 números, o ViaCEP (gratuito) preenche rua, bairro e cidade.
+  // A pessoa ainda pode corrigir os campos. CEP e rua vão na mensagem do WhatsApp e no e-mail.
   async function mudarCep(valor: string) {
     const formatado = mascaraCep(valor);
     setCep(formatado);
@@ -61,6 +62,7 @@ export function FormAgendar() {
       if (!resposta.ok || dados.erro) throw new Error("CEP não encontrado");
       const achado = [dados.bairro, dados.localidade].filter(Boolean).join(", ");
       if (achado) setBairro(achado);
+      if (dados.logradouro) setRua(dados.logradouro);
       setBuscaCep("parado");
     } catch {
       setBuscaCep("nao-achou");
@@ -76,6 +78,7 @@ export function FormAgendar() {
       plano && `Plano: ${PLANOS[plano].horas}h (${formatarReais(PLANOS[plano].precoCliente)})`,
       data && `Data: ${formatarData(data)}`,
       horario && `Horário: ${horario}`,
+      `Rua: ${rua.trim()}`,
       `Bairro/cidade: ${bairro.trim()}`,
       `CEP: ${cep}`,
       tipo && `Tipo: ${tipo}`,
@@ -215,7 +218,7 @@ export function FormAgendar() {
       </div>
       <div>
         <label htmlFor="agendar-cep" className={classeRotulo}>
-          CEP
+          CEP*
         </label>
         <input
           id="agendar-cep"
@@ -232,8 +235,25 @@ export function FormAgendar() {
         />
         {buscaCep === "buscando" && <p className="mt-1 text-pequeno">Buscando o CEP…</p>}
         {buscaCep === "nao-achou" && (
-          <p className="mt-1 text-pequeno">Não achamos esse CEP. Preencha o bairro e a cidade acima.</p>
+          <p className="mt-1 text-pequeno">Não achamos esse CEP. Preencha a rua abaixo, e o bairro e a cidade acima.</p>
         )}
+      </div>
+      <div>
+        <label htmlFor="agendar-rua" className={classeRotulo}>
+          Rua*
+        </label>
+        <input
+          id="agendar-rua"
+          name="rua"
+          autoComplete="address-line1"
+          required
+          minLength={3}
+          maxLength={120}
+          placeholder="Nome da rua"
+          value={rua}
+          onChange={(e) => setRua(e.target.value)}
+          className={classeCampo}
+        />
       </div>
       <div>
         <label htmlFor="agendar-tipo" className={classeRotulo}>

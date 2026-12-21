@@ -18,7 +18,7 @@ export type ResultadoSolicitacao = { codigo: string | null } | { erro: string };
 
 // Gera o número do pedido (IMP-000123) no clique de "Contratar serviço".
 // Não cria conta nem grava telefone, nome ou endereço no banco: só um registro simples
-// (plano, data, horário, bairro e cidade) para histórico. Nome, telefone, CEP e observações
+// (plano, data, horário, bairro e cidade) para histórico. Nome, telefone, rua, CEP e observações
 // vão apenas no e-mail do lead (src/lib/email-lead.ts), enviado depois da resposta.
 export async function solicitarCodigo(formData: FormData): Promise<ResultadoSolicitacao> {
   // Campo-isca: invisível para gente; robôs costumam preencher
@@ -29,6 +29,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   const horario = texto(formData, "horario");
   const bairroCidade = texto(formData, "bairro");
   const tipo = texto(formData, "tipo");
+  const rua = texto(formData, "rua").slice(0, 120);
   const cep = texto(formData, "cep").replace(/\D/g, "");
   const nome = texto(formData, "nome").slice(0, 80);
   const telefone = texto(formData, "telefone").slice(0, 20);
@@ -42,6 +43,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   if (tipo && !TIPOS.includes(tipo)) return { erro: "Escolha um dos tipos de limpeza da lista." };
   if (bairroCidade.length < 3 || bairroCidade.length > 120) return { erro: "Informe o bairro e a cidade." };
   if (cep.length !== 8) return { erro: "Informe o CEP com 8 números." };
+  if (rua.length < 3) return { erro: "Informe o nome da rua." };
   if (nome.length < 2) return { erro: "Informe o seu nome." };
   if (!/^\(\d{2}\) \d{4,5}-\d{4}$/.test(telefone)) return { erro: "Informe o telefone no formato (11) 91234-5678." };
 
@@ -75,6 +77,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
       plano: plano ? `${PLANOS[plano as PlanoId].horas}h (${formatarReais(PLANOS[plano as PlanoId].precoCliente)})` : "",
       data: data ? formatarData(data) : "",
       horario,
+      rua,
       bairroCidade,
       cep: cep.replace(/^(\d{5})/, "$1-"),
       tipo,
