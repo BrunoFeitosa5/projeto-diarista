@@ -128,7 +128,7 @@ Perfis: `cliente`, `diarista` e `admin`.
   "Termos de Uso" ficam no **rodapé**. Não há link de "Entrar" no site: a
   admin acessa digitando `/entrar`. Sem desconto de 10% (decisão do usuário).
 - **Número do pedido no clique (22/10/2026, decisão do usuário):** o `FormAgendar`
-  (nome, telefone, plano, data, horário, bairro e cidade, tipo, observações)
+  (nome, telefone, plano, data, horário, bairro e cidade, CEP opcional que preenche o bairro pelo ViaCEP e só vai na mensagem, tipo, observações)
   chama a Server Action `solicitarCodigo` (`src/actions/solicitacoes.ts`), que
   usa a função `solicitar_codigo` (só `service_role`; mesma sequence dos
   pedidos; limite de 5 por hora por IP, hash do IP; tabela `solicitacoes` sem

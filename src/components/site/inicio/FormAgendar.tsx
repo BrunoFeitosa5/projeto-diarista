@@ -7,7 +7,7 @@ import { classeCampo, classeRotulo } from "@/components/ui/Campo";
 import { ANTECEDENCIA_DIAS, HORARIOS, LIMITE_DIAS, dataDaquiA, formatarData } from "@/config/agendamento";
 import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
 import { registrarConversao } from "@/lib/google-ads";
-import { mascaraTelefone } from "@/lib/mascaras";
+import { mascaraCep, mascaraTelefone } from "@/lib/mascaras";
 import { linkWhatsApp } from "@/lib/whatsapp";
 import { CHAVE_PEDIDO, type PedidoSalvo } from "@/components/site/Obrigado";
 import { EVENTO_ESCOLHER_PLANO } from "./BotaoPlano";
@@ -27,6 +27,8 @@ export function FormAgendar() {
   const [data, setData] = useState("");
   const [horario, setHorario] = useState("");
   const [bairro, setBairro] = useState("");
+  const [cep, setCep] = useState("");
+  const [buscaCep, setBuscaCep] = useState<"parado" | "buscando" | "nao-achou">("parado");
   const [tipo, setTipo] = useState("");
   const [observacoes, setObservacoes] = useState("");
   const [erro, setErro] = useState("");
@@ -42,6 +44,29 @@ export function FormAgendar() {
     return () => window.removeEventListener(EVENTO_ESCOLHER_PLANO, escolher);
   }, []);
 
+  // Ao completar os 8 números, o ViaCEP (gratuito) preenche bairro e cidade.
+  // A pessoa ainda pode corrigir o campo. O CEP vai só na mensagem do WhatsApp.
+  async function mudarCep(valor: string) {
+    const formatado = mascaraCep(valor);
+    setCep(formatado);
+    const numeros = formatado.replace(/\D/g, "");
+    if (numeros.length !== 8) {
+      setBuscaCep("parado");
+      return;
+    }
+    setBuscaCep("buscando");
+    try {
+      const resposta = await fetch(`https://viacep.com.br/ws/${numeros}/json/`);
+      const dados = await resposta.json();
+      if (!resposta.ok || dados.erro) throw new Error("CEP não encontrado");
+      const achado = [dados.bairro, dados.localidade].filter(Boolean).join(", ");
+      if (achado) setBairro(achado);
+      setBuscaCep("parado");
+    } catch {
+      setBuscaCep("nao-achou");
+    }
+  }
+
   function montarLink(codigo: string | null) {
     const linhas = [
       codigo && `Pedido ${codigo}`,
@@ -52,6 +77,7 @@ export function FormAgendar() {
       data && `Data: ${formatarData(data)}`,
       horario && `Horário: ${horario}`,
       `Bairro/cidade: ${bairro.trim()}`,
+      cep.replace(/\D/g, "").length === 8 && `CEP: ${cep}`,
       tipo && `Tipo: ${tipo}`,
       observacoes.trim() && `Observações: ${observacoes.trim()}`,
     ].filter(Boolean);
@@ -186,6 +212,26 @@ export function FormAgendar() {
           onChange={(e) => setBairro(e.target.value)}
           className={classeCampo}
         />
+      </div>
+      <div>
+        <label htmlFor="agendar-cep" className={classeRotulo}>
+          CEP (opcional)
+        </label>
+        <input
+          id="agendar-cep"
+          inputMode="numeric"
+          autoComplete="postal-code"
+          placeholder="00000-000"
+          pattern="\d{5}-?\d{3}"
+          title="Use o formato 01234-567"
+          value={cep}
+          onChange={(e) => mudarCep(e.target.value)}
+          className={classeCampo}
+        />
+        {buscaCep === "buscando" && <p className="mt-1 text-pequeno">Buscando o CEP…</p>}
+        {buscaCep === "nao-achou" && (
+          <p className="mt-1 text-pequeno">Não achamos esse CEP. Preencha o bairro e a cidade acima.</p>
+        )}
       </div>
       <div>
         <label htmlFor="agendar-tipo" className={classeRotulo}>
