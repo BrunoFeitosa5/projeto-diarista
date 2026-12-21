@@ -48,7 +48,7 @@ export async function enviarEmailLead(lead: Lead): Promise<void> {
     ["Data desejada", lead.data || vazio],
     ["Horário de início", lead.horario || "A combinar"],
     ["Bairro e cidade", lead.bairroCidade],
-    ["CEP", lead.cep || vazio],
+    ["CEP", lead.cep],
     ["Tipo de limpeza", lead.tipo || vazio],
     ["Observações", lead.observacoes || vazio],
   ];

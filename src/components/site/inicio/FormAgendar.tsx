@@ -77,7 +77,7 @@ export function FormAgendar() {
       data && `Data: ${formatarData(data)}`,
       horario && `Horário: ${horario}`,
       `Bairro/cidade: ${bairro.trim()}`,
-      cep.replace(/\D/g, "").length === 8 && `CEP: ${cep}`,
+      `CEP: ${cep}`,
       tipo && `Tipo: ${tipo}`,
       observacoes.trim() && `Observações: ${observacoes.trim()}`,
     ].filter(Boolean);
@@ -215,11 +215,12 @@ export function FormAgendar() {
       </div>
       <div>
         <label htmlFor="agendar-cep" className={classeRotulo}>
-          CEP (opcional)
+          CEP*
         </label>
         <input
           id="agendar-cep"
           name="cep"
+          required
           inputMode="numeric"
           autoComplete="postal-code"
           placeholder="00000-000"

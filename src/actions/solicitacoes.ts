@@ -41,6 +41,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   if (horario && !(HORARIOS as readonly string[]).includes(horario)) return { erro: "Escolha um dos horários da lista." };
   if (tipo && !TIPOS.includes(tipo)) return { erro: "Escolha um dos tipos de limpeza da lista." };
   if (bairroCidade.length < 3 || bairroCidade.length > 120) return { erro: "Informe o bairro e a cidade." };
+  if (cep.length !== 8) return { erro: "Informe o CEP com 8 números." };
   if (nome.length < 2) return { erro: "Informe o seu nome." };
   if (!/^\(\d{2}\) \d{4,5}-\d{4}$/.test(telefone)) return { erro: "Informe o telefone no formato (11) 91234-5678." };
 
@@ -75,7 +76,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
       data: data ? formatarData(data) : "",
       horario,
       bairroCidade,
-      cep: cep.length === 8 ? cep.replace(/^(\d{5})/, "$1-") : "",
+      cep: cep.replace(/^(\d{5})/, "$1-"),
       tipo,
       observacoes,
     }),
