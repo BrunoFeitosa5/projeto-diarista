@@ -215,7 +215,7 @@ export function FormAgendar() {
       </div>
       <div>
         <label htmlFor="agendar-cep" className={classeRotulo}>
-          CEP*
+          CEP
         </label>
         <input
           id="agendar-cep"
