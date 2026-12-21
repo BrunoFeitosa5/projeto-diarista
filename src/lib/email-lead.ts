@@ -24,6 +24,7 @@ export type Lead = {
   data: string;
   horario: string;
   bairroCidade: string;
+  cep: string;
   tipo: string;
   observacoes: string;
 };
@@ -47,6 +48,7 @@ export async function enviarEmailLead(lead: Lead): Promise<void> {
     ["Data desejada", lead.data || vazio],
     ["Horário de início", lead.horario || "A combinar"],
     ["Bairro e cidade", lead.bairroCidade],
+    ["CEP", lead.cep || vazio],
     ["Tipo de limpeza", lead.tipo || vazio],
     ["Observações", lead.observacoes || vazio],
   ];

@@ -18,7 +18,7 @@ export type ResultadoSolicitacao = { codigo: string | null } | { erro: string };
 
 // Gera o número do pedido (IMP-000123) no clique de "Contratar serviço".
 // Não cria conta nem grava telefone, nome ou endereço no banco: só um registro simples
-// (plano, data, horário, bairro e cidade) para histórico. Nome, telefone e observações
+// (plano, data, horário, bairro e cidade) para histórico. Nome, telefone, CEP e observações
 // vão apenas no e-mail do lead (src/lib/email-lead.ts), enviado depois da resposta.
 export async function solicitarCodigo(formData: FormData): Promise<ResultadoSolicitacao> {
   // Campo-isca: invisível para gente; robôs costumam preencher
@@ -29,6 +29,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
   const horario = texto(formData, "horario");
   const bairroCidade = texto(formData, "bairro");
   const tipo = texto(formData, "tipo");
+  const cep = texto(formData, "cep").replace(/\D/g, "");
   const nome = texto(formData, "nome").slice(0, 80);
   const telefone = texto(formData, "telefone").slice(0, 20);
   const observacoes = texto(formData, "observacoes").slice(0, 300);
@@ -74,6 +75,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
       data: data ? formatarData(data) : "",
       horario,
       bairroCidade,
+      cep: cep.length === 8 ? cep.replace(/^(\d{5})/, "$1-") : "",
       tipo,
       observacoes,
     }),

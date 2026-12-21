@@ -45,7 +45,7 @@ export function FormAgendar() {
   }, []);
 
   // Ao completar os 8 números, o ViaCEP (gratuito) preenche bairro e cidade.
-  // A pessoa ainda pode corrigir o campo. O CEP vai só na mensagem do WhatsApp.
+  // A pessoa ainda pode corrigir o campo. O CEP vai na mensagem do WhatsApp e no e-mail.
   async function mudarCep(valor: string) {
     const formatado = mascaraCep(valor);
     setCep(formatado);
@@ -219,6 +219,7 @@ export function FormAgendar() {
         </label>
         <input
           id="agendar-cep"
+          name="cep"
           inputMode="numeric"
           autoComplete="postal-code"
           placeholder="00000-000"
