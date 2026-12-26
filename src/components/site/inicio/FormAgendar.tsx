@@ -12,7 +12,7 @@ import { linkWhatsApp } from "@/lib/whatsapp";
 import { CHAVE_PEDIDO, type PedidoSalvo } from "@/components/site/Obrigado";
 import { EVENTO_ESCOLHER_PLANO } from "./BotaoPlano";
 
-const TIPOS = ["Limpeza comum", "Limpeza pesada", "Faxina pós-obra (a combinar)", "Passadoria"] as const;
+const TIPOS = ["Limpeza comum", "Limpeza pesada (de R$ 230 a R$ 260)","Faxina pós-obra (a combinar)", "Passadoria"] as const;
 
 // "Agende em minutos": o cliente preenche, cai na página /obrigado e de lá abre o WhatsApp
 // com os dados escritos.
