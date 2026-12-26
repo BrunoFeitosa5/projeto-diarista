@@ -460,9 +460,12 @@ sem perder a garantia (a dona deve confirmar), materiais por conta da cliente.
   Supabase; `test:db` e `test:seguranca` passaram; envio testado no `npm run dev`.
 - O usuário trocou a senha de administrador pelo SQL Editor e disse que deu certo.
 
+**Conferido:** o usuário enviou uma avaliação, aprovou no painel e ela apareceu
+no site. A faixa de preço do 8h está no ar (commit a2eaf6d).
+
 **Falta:**
-- Conferir na tela os botões Aprovar e Excluir em `/admin/avaliacoes` (só foram
-  testados no banco).
+- A dona atualizar no WhatsApp Business o preço de 8h (de R$ 230 a R$ 260).
+- O botão Excluir de `/admin/avaliacoes` não foi conferido na tela.
 - A dona não recebe aviso de avaliação nova: precisa entrar no painel.
 - A tabela `solicitacoes` tinha 107 linhas no backup de 26/12: **não zerar a
   numeração nem limpar dados sem perguntar ao usuário**.
