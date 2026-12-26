@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { ANTECEDENCIA_DIAS, dataDaquiA, formatarData, HORARIOS, LIMITE_DIAS } from "@/config/agendamento";
-import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
+import { PLANOS, PLANO_IDS, textoPreco, type PlanoId } from "@/config/planos";
 import { enviarEmailLead } from "@/lib/email-lead";
 import { criarClienteServico } from "@/lib/supabase/servico";
 
@@ -77,7 +77,7 @@ export async function solicitarCodigo(formData: FormData): Promise<ResultadoSoli
       codigo: codigoFinal,
       nome,
       telefone,
-      plano: plano ? `${PLANOS[plano as PlanoId].horas}h (${formatarReais(PLANOS[plano as PlanoId].precoCliente)})` : "",
+      plano: plano ? `${PLANOS[plano as PlanoId].horas}h (${textoPreco(plano as PlanoId)})` : "",
       data: data ? formatarData(data) : "",
       horario,
       rua,

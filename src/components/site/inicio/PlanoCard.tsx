@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { CardAmpliavel } from "@/components/ui/CardAmpliavel";
-import { PLANOS, formatarReais, type PlanoId } from "@/config/planos";
+import { PLANOS, textoPreco, type PlanoId } from "@/config/planos";
 import { BotaoPlano } from "./BotaoPlano";
 
 type Props = { id: PlanoId; foto: string };
@@ -12,7 +12,7 @@ export function PlanoCard({ id, foto }: Props) {
   const plano = PLANOS[id];
   const descricao = `Plano de ${plano.horas} horas, recomendado para apartamentos ou casas de ${
     plano.metragem
-  }, por ${formatarReais(plano.precoCliente)}`;
+  }. Preço: ${textoPreco(id)}`;
 
   const botao = <BotaoPlano id={id} />;
 

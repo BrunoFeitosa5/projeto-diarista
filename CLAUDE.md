@@ -57,7 +57,8 @@ Perfis: `cliente`, `diarista` e `admin`.
   - A tabela `pedidos` guarda só o bairro e a cidade, que as diaristas veem na
     lista de vagas.
 - **Preços e repasse ficam num único arquivo: `src/config/planos.ts`.**
-  - O cliente paga 4h = R$160, 6h = R$199 e 8h = R$230.
+  - O cliente paga 4h = R$160, 6h = R$199 e 8h = de R$230 a R$260
+    (`precoClienteMax`; o pedido é gravado com R$230).
   - Repasse fixo por plano (valores da dona, 19/10/2026): a diarista recebe
     4h = R$100, 6h = R$120 e 8h = R$160 (`repasseDiarista` em `planos.ts`).
   - O servidor calcula `valor_cliente` e `valor_diarista` a partir desse arquivo
@@ -444,7 +445,24 @@ sem perder a garantia (a dona deve confirmar), materiais por conta da cliente.
   telefone; o perfil da diarista (etapa 9) usa CNPJ e nascimento.
 - Imagens em alta resolução: os cards 4h/6h/8h já usam as versões de
   1122x1402 (`card-plano-*-frase.png`, com a frase "Ideal para..." no lugar dos m² (23/10/2026), qualidade 90 em `next.config.ts`, 19/10/2026).
-  O de 8h é `card-plano-8h-brilhando.png`: a dona pediu para tirar "faxina pesada ou
+  O de 8h é `card-plano-8h-230-a-260.png` (26/12/2026, faixa de preço): a dona pediu para tirar "faxina pesada ou
   casa grande" e a frase virou "Ideal para quem quer a casa toda brilhando" (03/11/2026).
   Ainda em baixa: Segurança (original tem 1388x1133) e topo de Serviços
   (1909x824). Aguardando o usuário decidir se troca.
+
+## Onde paramos (26/12/2026)
+**Publicado nesta data:**
+- Tipo de limpeza no formulário: "Limpeza pesada (de R$ 230 a R$ 260)"
+  (commit bcb1cac). Depois o usuário pediu a mesma faixa no **plano de 8h**
+  (card e campo "Plano"). A dona precisa atualizar os atalhos do WhatsApp
+  Business (`docs/mensagens-whatsapp.md`).
+- Avaliações com aprovação (commit f4a3a15). Migração 20261226000001 rodada no
+  Supabase; `test:db` e `test:seguranca` passaram; envio testado no `npm run dev`.
+- O usuário trocou a senha de administrador pelo SQL Editor e disse que deu certo.
+
+**Falta:**
+- Conferir na tela os botões Aprovar e Excluir em `/admin/avaliacoes` (só foram
+  testados no banco).
+- A dona não recebe aviso de avaliação nova: precisa entrar no painel.
+- A tabela `solicitacoes` tinha 107 linhas no backup de 26/12: **não zerar a
+  numeração nem limpar dados sem perguntar ao usuário**.

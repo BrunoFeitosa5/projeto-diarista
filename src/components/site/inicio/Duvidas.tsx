@@ -1,14 +1,14 @@
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { botaoClasses } from "@/components/ui/Button";
-import { PLANOS, PLANO_IDS, formatarReais } from "@/config/planos";
+import { PLANOS, PLANO_IDS, textoPreco } from "@/config/planos";
 import { SITE } from "@/config/site";
 import { linkWhatsApp } from "@/lib/whatsapp";
 
 // Os planos vêm de planos.ts: se um preço mudar lá, a resposta muda sozinha.
 const textoPlanos = PLANO_IDS.map((id) => {
-  const { horas, precoCliente, metragem } = PLANOS[id];
-  return `${horas} horas (${formatarReais(precoCliente)}): imóveis de ${metragem}`;
+  const { horas, metragem } = PLANOS[id];
+  return `${horas} horas (${textoPreco(id)}): imóveis de ${metragem}`;
 }).join("; ");
 
 const PERGUNTAS: { pergunta: string; resposta: React.ReactNode }[] = [

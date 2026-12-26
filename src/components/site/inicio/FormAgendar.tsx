@@ -5,7 +5,7 @@ import { solicitarCodigo } from "@/actions/solicitacoes";
 import { Button } from "@/components/ui/Button";
 import { classeCampo, classeRotulo } from "@/components/ui/Campo";
 import { ANTECEDENCIA_DIAS, HORARIOS, LIMITE_DIAS, dataDaquiA, formatarData } from "@/config/agendamento";
-import { PLANOS, PLANO_IDS, formatarReais, type PlanoId } from "@/config/planos";
+import { PLANOS, PLANO_IDS, textoPreco, type PlanoId } from "@/config/planos";
 import { registrarConversao } from "@/lib/google-ads";
 import { mascaraCep, mascaraTelefone } from "@/lib/mascaras";
 import { linkWhatsApp } from "@/lib/whatsapp";
@@ -77,7 +77,7 @@ export function FormAgendar() {
       "Olá! Vim pelo site e gostaria de agendar uma limpeza.",
       `Nome: ${nome.trim()}`,
       `Telefone: ${telefone}`,
-      plano && `Plano: ${PLANOS[plano].horas}h (${formatarReais(PLANOS[plano].precoCliente)})`,
+      plano && `Plano: ${PLANOS[plano].horas}h (${textoPreco(plano)})`,
       data && `Data: ${formatarData(data)}`,
       horario && `Horário: ${horario}`,
       `Rua: ${rua.trim()}`,
@@ -163,7 +163,7 @@ export function FormAgendar() {
           <option value="">Ainda não sei</option>
           {PLANO_IDS.map((id) => (
             <option key={id} value={id}>
-              {PLANOS[id].horas}h — {formatarReais(PLANOS[id].precoCliente)}
+              {PLANOS[id].horas}h — {textoPreco(id)}
             </option>
           ))}
         </select>

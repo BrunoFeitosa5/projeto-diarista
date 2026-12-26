@@ -6,7 +6,7 @@ import { Aviso } from "@/components/auth/Aviso";
 import { Button } from "@/components/ui/Button";
 import { Campo, classeCampo, classeRotulo } from "@/components/ui/Campo";
 import { HORARIOS } from "@/config/agendamento";
-import { formatarReais, PLANO_IDS, PLANOS, type PlanoId } from "@/config/planos";
+import { PLANO_IDS, PLANOS, textoPreco, type PlanoId } from "@/config/planos";
 import { mascaraCep } from "@/lib/mascaras";
 
 type Endereco = { rua: string; bairro: string; cidade: string };
@@ -69,7 +69,7 @@ export function FormNovoPedido({ planoInicial, dataMinima, dataMaxima }: Props) 
                   className="sr-only"
                 />
                 <span className="block font-medium text-marinho">{plano.horas} horas</span>
-                <span className="mt-1 block text-h4 text-rosa-destaque">{formatarReais(plano.precoCliente)}</span>
+                <span className="mt-1 block text-h4 text-rosa-destaque">{textoPreco(id)}</span>
                 <span className="mt-1 block text-pequeno text-texto-secundario">{plano.metragem}</span>
               </label>
             );

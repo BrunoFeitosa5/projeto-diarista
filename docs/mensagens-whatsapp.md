@@ -9,7 +9,7 @@ Revisadas em 20/10/2026 com as regras da dona.
   8h às 17h. Região: toda a região de São Paulo.
 - Pagamento **só por Pix**. Existe uma **garantia de R$ 10,00 paga antes do
   serviço e descontada do valor total** (só aparece no WhatsApp, nunca no
-  site). Restante a pagar: 4h = R$ 150, 6h = R$ 189, 8h = R$ 220. Chave Pix: e-mail
+  site). Restante a pagar: 4h = R$ 150, 6h = R$ 189, 8h = de R$ 220 a R$ 250. Chave Pix: e-mail
   `contato.imperiodiarista@gmail.com`.
 - **Materiais e produtos de limpeza: a cliente fornece.**
 - Nunca pedir CPF, senha nem dados de cartão pelo chat.
@@ -77,7 +77,7 @@ Temos 3 opções de diária:
 
 • 4 horas: R$ 160
 • 6 horas: R$ 199
-• 8 horas: R$ 230
+• 8 horas: de R$ 230 a R$ 260
 
 Qual combina mais com a sua casa? Se tiver dúvida, me diga o tamanho do imóvel e eu te ajudo a escolher. 😊
 ```
@@ -142,7 +142,7 @@ Agendamento confirmado! ✅
 📅 [dia e data], às [horário]
 🧹 Plano [4h/6h/8h] – R$ [valor total]
 ✅ Garantia de reserva paga: R$ 10,00 (já descontada do total)
-💰 Restante a pagar por Pix quando a diarista chegar: R$ [150 / 189 / 220]
+💰 Restante a pagar por Pix quando a diarista chegar: R$ [150 / 189 / 220 a 250]
 📍 [bairro]
 📝 Observações: [o que foi combinado, ex.: geladeira, forno, armários]
 
@@ -208,7 +208,7 @@ são automáticas. Etiquetas em Ferramentas para a empresa > Etiquetas.
   e descontada do total; o restante é pago por Pix quando a diarista chega
   (decisão da dona, 25/10/2026). O `/valores` não fala de pagamento (só os
   preços e a pergunta); a explicação fica no `/garantia`. O `/confirmado`
-  mostra o restante a pagar (4h = R$ 150, 6h = R$ 189, 8h = R$ 220).
+  mostra o restante a pagar (4h = R$ 150, 6h = R$ 189, 8h = de R$ 220 a R$ 250).
 - (feito) Cancelamento (regra aplicada e confirmada pela dona em 20/10/2026): avisar
   até 8h antes do horário marcado; no prazo, devolve a garantia ou usa o valor
   na nova data; sem aviso, a Império fica com os R$ 10,00. Se quem cancela é a
