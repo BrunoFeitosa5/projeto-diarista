@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { exigirPapel } from "@/lib/auth";
 import { STATUS, type StatusPedido } from "@/lib/status";
 
@@ -69,6 +69,27 @@ export async function escolherDiarista(pedidoId: string, diaristaId: string): Pr
 
   refresh();
   return { ok: true };
+}
+
+// Avaliações: aprovar publica na Início; excluir tira de lá
+async function moderarAvaliacao(funcao: "aprovar_avaliacao" | "excluir_avaliacao", id: string): Promise<ResultadoAdmin> {
+  const { supabase } = await exigirPapel("admin");
+  if (!UUID.test(id)) return { erro: "Avaliação inválida." };
+
+  const { error } = await supabase.rpc(funcao, { p_id: id });
+  if (error) return { erro: mensagemDoBanco(error.message) };
+
+  revalidatePath("/");
+  refresh();
+  return { ok: true };
+}
+
+export async function aprovarAvaliacao(id: string): Promise<ResultadoAdmin> {
+  return moderarAvaliacao("aprovar_avaliacao", id);
+}
+
+export async function excluirAvaliacao(id: string): Promise<ResultadoAdmin> {
+  return moderarAvaliacao("excluir_avaliacao", id);
 }
 
 export async function mudarStatus(pedidoId: string, novoStatus: StatusPedido): Promise<ResultadoAdmin> {

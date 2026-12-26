@@ -38,6 +38,8 @@ const TABELAS = [
   "pedido_enderecos",
   "candidaturas",
   "pedido_historico",
+  "solicitacoes",
+  "avaliacoes",
 ];
 const PAGINA = 1000; // o Supabase devolve no máximo 1000 linhas por consulta
 
@@ -46,6 +48,8 @@ async function lerTabela(nome) {
   for (let de = 0; ; de += PAGINA) {
     const { data, error } = await sb.from(nome).select("*").order("created_at", { ascending: true, nullsFirst: true }).range(de, de + PAGINA - 1);
     if (error) {
+      // Tabela cuja migração ainda não foi rodada no Supabase
+      if (error.code === "PGRST205") return linhas;
       // Tabelas sem created_at: tenta de novo sem ordenar
       if (error.message.includes("created_at")) {
         const r = await sb.from(nome).select("*").range(de, de + PAGINA - 1);

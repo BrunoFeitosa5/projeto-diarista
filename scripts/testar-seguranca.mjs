@@ -313,12 +313,27 @@ try {
   ok((await contar(admin.sb, "solicitacoes", doTeste)) === 1, "a admin lê a solicitação");
   const { data: linhaSol } = await admSb.from("solicitacoes").select("*").eq("ip_hash", IP_TESTE).single();
   ok(linhaSol && !Object.keys(linhaSol).some((c) => /nome|telefone|endereco|cpf|pix/i.test(c)), "a tabela não tem coluna de nome, telefone, endereço, CPF nem Pix");
+
+  // ---- 9. Avaliações -------------------------------------------------------------------
+  secao("9. Avaliações (só aparecem depois de aprovadas)");
+  const argsAvaliar = { p_nome: "Teste", p_nota: 5, p_texto: "TESTE de segurança, apagar.", p_ip_hash: IP_TESTE };
+  for (const [nome, quem] of [["visitante", anonimo], ["cliente", clienteA], ["admin", admin]]) {
+    ok(!!(await erroRpc(quem.sb, "enviar_avaliacao", argsAvaliar)), `${nome} não chama enviar_avaliacao (só o servidor)`);
+  }
+  const erroAvaliar = await erroRpc(admSb, "enviar_avaliacao", argsAvaliar);
+  ok(erroAvaliar === null, "o servidor grava a avaliação", erroAvaliar ?? "");
+  const { data: av } = await admSb.from("avaliacoes").select("id").eq("ip_hash", IP_TESTE).single();
+  const lidas = async (quem) => (await quem.sb.from("avaliacoes").select("id").eq("id", av.id)).data?.length ?? 0;
+  ok((await lidas(anonimo)) === 0, "visitante não vê a pendente");
+  ok(!!(await erroRpc(clienteA.sb, "aprovar_avaliacao", { p_id: av.id })), "cliente não aprova");
+  ok((await lidas(admin)) === 1, "a admin vê a pendente");
 } catch (e) {
   falhas++;
   console.error(`\nErro inesperado: ${e.message}`);
 } finally {
   // ---- Limpeza -----------------------------------------------------------------------
   await admSb.from("solicitacoes").delete().eq("ip_hash", IP_TESTE);
+  await admSb.from("avaliacoes").delete().eq("ip_hash", IP_TESTE);
   for (const id of pedidosCriados) await admSb.from("pedidos").delete().eq("id", id);
   for (const id of criados) await admSb.auth.admin.deleteUser(id);
   console.log(`\nLimpeza: ${criados.length} contas e ${pedidosCriados.length} pedido de teste apagados.`);

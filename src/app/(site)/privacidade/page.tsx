@@ -7,7 +7,7 @@ export const metadata = { title: "Política de Privacidade | Império Diarista" 
 
 // RASCUNHO: o texto precisa ser revisado pela dona ou por um profissional antes do lançamento.
 // Ao mudar o texto, atualize a data abaixo.
-const ATUALIZADA_EM = "29 de outubro de 2026";
+const ATUALIZADA_EM = "26 de dezembro de 2026";
 
 function Secao({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -78,6 +78,12 @@ export default function PrivacidadePage() {
             e usamos esse contato apenas para pedir informações sobre o trabalho dela.
           </p>
           <p>
+            <strong>Avaliações:</strong> se você avaliar o serviço pelo site, guardamos o nome, a nota e o
+            comentário que você escrever. Eles são publicados no site depois de aprovados pela equipe, e você
+            pode pedir a exclusão a qualquer momento. Para evitar abusos, guardamos também um código gerado a
+            partir do seu endereço IP, que não mostra o endereço.
+          </p>
+          <p>
             <strong>Automaticamente:</strong> registros técnicos de acesso ao site, como endereço IP e data
             e hora, guardados pelo serviço que hospeda o site.
           </p>
@@ -91,6 +97,7 @@ export default function PrivacidadePage() {
           <Lista
             itens={[
               "Receber o pedido de limpeza e organizar o atendimento.",
+              "Publicar no site as avaliações aprovadas.",
               "Avisar as diaristas verificadas sobre as vagas e escolher quem vai atender.",
               "Verificar as diaristas (experiência, CPF e referências), para a segurança dos clientes.",
               "Pagar o repasse à diarista pela chave Pix.",

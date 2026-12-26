@@ -144,8 +144,11 @@ Perfis: `cliente`, `diarista` e `admin`.
   e a Server Action `cadastrar` foram apagados. `/entrar` serve só para a
   dona/admin. Os painéis `/cliente` e `/diarista` continuam no código
   e nos testes, sem link no site; contas antigas ainda entram.
-- Avaliações: `src/config/avaliacoes.ts` começa **vazia** e a seção só
-  aparece com avaliações reais da Império (não copiar as do S.O.S).
+- Avaliações (26/12/2026): o visitante envia pela Início (nota, nome, comentário;
+  3 por hora por IP) e **só aparece depois que a admin aprova** em
+  `/admin/avaliacoes`. Tabela `avaliacoes`; funções `enviar_avaliacao` (só
+  `service_role`), `aprovar_avaliacao` e `excluir_avaliacao` (só admin). Nunca
+  publicar avaliação inventada nem copiar as do S.O.S.
 - `/termos-de-uso`: rascunho a ser revisado pela dona (CNPJ, cancelamento,
   pagamento). Pagamento: **só Pix**, com uma garantia de R$ 10,00 que a dona
   manda pelo WhatsApp (ela pediu para **não** aparecer no FAQ; os termos só

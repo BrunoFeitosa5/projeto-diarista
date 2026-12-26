@@ -418,5 +418,36 @@ ok(erro?.includes("permission denied"), "cliente não escreve em solicitacoes", 
 await comoUsuario(dona);
 ok((await linhas(`select * from solicitacoes`)).length >= 6, "admin lê as solicitações");
 
+secao("10. Avaliações (só aparecem depois de aprovadas)");
+const sqlAvaliar = `select enviar_avaliacao($1,$2,$3,$4)`;
+const argsAvaliar = (ip) => ["Carla", 5, "Serviço muito bem feito.", ip];
+await comoServidor();
+for (let i = 0; i < 3; i++) await linhas(sqlAvaliar, argsAvaliar("ip-av"));
+erro = await erroDe(sqlAvaliar, argsAvaliar("ip-av"));
+ok(erro?.includes("Muitas avaliações"), "4ª avaliação do mesmo IP na hora é barrada", erro ?? "aceitou!");
+erro = await erroDe(sqlAvaliar, ["Carla", 6, "Serviço muito bem feito.", "ip-x"]);
+ok(erro !== null, "recusa nota fora de 1 a 5", erro ?? "aceitou!");
+
+const sqlLer = `select id, nome, texto from avaliacoes`;
+await comoAnonimo();
+ok((await linhas(sqlLer)).length === 0, "visitante não vê avaliação pendente");
+ok((await erroDe(sqlAvaliar, argsAvaliar("ip-y"))) !== null, "visitante não chama enviar_avaliacao direto");
+ok((await erroDe(`select ip_hash from avaliacoes`)) !== null, "visitante não lê o hash do IP");
+ok((await erroDe(`insert into avaliacoes (nome, nota, texto, aprovada) values ('x1', 5, 'texto de teste', true)`)) !== null, "visitante não grava direto");
+
+await comoUsuario(dona);
+const [av1, av2] = await linhas(sqlLer);
+ok(av1 !== undefined, "admin vê as pendentes");
+await comoUsuario(cliente);
+ok((await erroDe(`select aprovar_avaliacao($1)`, [av1.id])) !== null, "cliente não aprova avaliação");
+ok((await erroDe(`select excluir_avaliacao($1)`, [av1.id])) !== null, "cliente não exclui avaliação");
+await comoUsuario(dona);
+await linhas(`select aprovar_avaliacao($1)`, [av1.id]);
+await linhas(`select excluir_avaliacao($1)`, [av2.id]);
+ok((await linhas(sqlLer)).length === 2, "admin exclui uma avaliação");
+await comoAnonimo();
+const publicas = await linhas(sqlLer);
+ok(publicas.length === 1 && publicas[0].id === av1.id, "visitante vê só a aprovada");
+
 console.log(falhas === 0 ? "\nTodos os testes passaram." : `\n${falhas} teste(s) falharam.`);
 process.exit(falhas === 0 ? 0 : 1);
